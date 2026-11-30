@@ -1,0 +1,136 @@
+{
+  "payload_bytes": 1024,
+  "payload_sha256": "3f0442e2da57df6ad0d67fa7d628f038d1ad38ebe09578f1058d5fa676a0aaae",
+  "chunk_size": 32,
+  "trials_per_point": 15,
+  "seed": 202612,
+  "summary": [
+    {
+      "scheme": "naive_2bit",
+      "label": "2-bit 基线编码",
+      "rs_nsym": 0,
+      "redundancy": 1.0,
+      "encode_ms": 2.99,
+      "oligo_count": 32,
+      "total_nt": 4352,
+      "net_density_bits_per_nt": 1.8824,
+      "gc_mean": 0.5719,
+      "gc_pass_rate": 0.2812,
+      "max_homopolymer": 8,
+      "homopolymer_pass_rate": 0.0,
+      "overall_pass_rate": 0.0,
+      "shannon_entropy": 1.9479,
+      "motif_hits": 0
+    },
+    {
+      "scheme": "goldman_ternary",
+      "label": "Goldman 无均聚物三进制",
+      "rs_nsym": 4,
+      "redundancy": 1.0,
+      "encode_ms": 3.82,
+      "oligo_count": 32,
+      "total_nt": 7296,
+      "net_density_bits_per_nt": 1.1228,
+      "gc_mean": 0.5008,
+      "gc_pass_rate": 0.9688,
+      "max_homopolymer": 1,
+      "homopolymer_pass_rate": 1.0,
+      "overall_pass_rate": 0.9688,
+      "shannon_entropy": 1.9999,
+      "motif_hits": 0
+    },
+    {
+      "scheme": "fountain_rs",
+      "label": "DNA Fountain + RS(255)",
+      "rs_nsym": 4,
+      "redundancy": 1.65,
+      "encode_ms": 82.75,
+      "oligo_count": 53,
+      "total_nt": 8480,
+      "net_density_bits_per_nt": 0.966,
+      "gc_mean": 0.4991,
+      "gc_pass_rate": 1.0,
+      "max_homopolymer": 3,
+      "homopolymer_pass_rate": 1.0,
+      "overall_pass_rate": 1.0,
+      "shannon_entropy": 1.9997,
+      "motif_hits": 0
+    }
+  ],
+  "substitution_sweep": [
+    {
+      "sub_rate": 0.0,
+      "naive_2bit": 1.0,
+      "goldman_ternary": 1.0,
+      "fountain_rs": 1.0
+    },
+    {
+      "sub_rate": 0.002,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 1.0
+    },
+    {
+      "sub_rate": 0.005,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 1.0
+    },
+    {
+      "sub_rate": 0.01,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 0.8667
+    },
+    {
+      "sub_rate": 0.015,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 0.2667
+    },
+    {
+      "sub_rate": 0.02,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 0.0
+    }
+  ],
+  "dropout_sweep": [
+    {
+      "dropout_rate": 0.0,
+      "naive_2bit": 1.0,
+      "goldman_ternary": 1.0,
+      "fountain_rs": 1.0
+    },
+    {
+      "dropout_rate": 0.05,
+      "naive_2bit": 0.2,
+      "goldman_ternary": 0.2,
+      "fountain_rs": 1.0
+    },
+    {
+      "dropout_rate": 0.1,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 1.0
+    },
+    {
+      "dropout_rate": 0.15,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 1.0
+    },
+    {
+      "dropout_rate": 0.2,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 0.9333
+    },
+    {
+      "dropout_rate": 0.25,
+      "naive_2bit": 0.0,
+      "goldman_ternary": 0.0,
+      "fountain_rs": 0.9333
+    }
+  ]
+}
