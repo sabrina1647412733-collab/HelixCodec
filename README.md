@@ -12,18 +12,18 @@
 
 ```mermaid
 flowchart LR
-    A[任意数字文件 / 文本载荷] --> B[分块与 SHA-256 指纹]
-    B --> C{编码方案选择}
-    C -->|naive_2bit| D1[2-bit 直接映射]
-    C -->|goldman_ternary| D2[旋转三进制无均聚物编码]
-    C -->|fountain_rs| D3[Luby 喷泉水滴 + PRNG 白化]
-    D1 & D2 & D3 --> E[GF(256) Reed-Solomon 内码校验]
-    E --> F[生化约束筛选器<br/>GC 45%-55% / Homopolymer<=3 / 内切酶避让]
-    F --> G[DNA 寡核苷酸池 FASTA]
-    G --> H[合成与测序噪声信道仿真<br/>Substitution / Indel / Dropout]
-    H --> I[RS Berlekamp-Massey + Forney 纠错]
-    I --> J[剥离译码 + GF(2) 高斯消元]
-    J --> K[SHA-256 比特级无损核验]
+    A["任意数字文件 / 文本载荷"] --> B["分块与 SHA-256 指纹"]
+    B --> C{"编码方案选择"}
+    C -->|naive_2bit| D1["2-bit 直接映射"]
+    C -->|goldman_ternary| D2["旋转三进制无均聚物编码"]
+    C -->|fountain_rs| D3["Luby 喷泉水滴 + PRNG 白化"]
+    D1 & D2 & D3 --> E["GF(256) Reed-Solomon 内码校验"]
+    E --> F["生化约束筛选器<br/>GC 45%-55% / Homopolymer <= 3 / 内切酶避让"]
+    F --> G["DNA 寡核苷酸池 FASTA"]
+    G --> H["合成与测序噪声信道仿真<br/>Substitution / Indel / Dropout"]
+    H --> I["RS Berlekamp-Massey + Forney 纠错"]
+    I --> J["剥离译码 + GF(2) 高斯消元"]
+    J --> K["SHA-256 比特级无损核验"]
 ```
 
 ---
