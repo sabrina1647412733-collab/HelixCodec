@@ -271,7 +271,7 @@ def build_docx():
         ("学　　号：", "102400126"),
         ("课程名称：", "生物计算"),
         ("所在单位：", "福州大学"),
-        ("开源仓库：", "（提交邮件正文附 GitHub / Gitee 公开仓库链接）"),
+        ("开源仓库：", "https://github.com/sabrina1647412733-collab/HelixCodec"),
         ("完成日期：", "2026 年 12 月"),
     ]
     for k, v in cover_rows:
