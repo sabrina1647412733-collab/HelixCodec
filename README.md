@@ -4,6 +4,8 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-30d158.svg)](LICENSE)
 
+> **在线交互演示（Web Workbench）**：[http://47.114.60.34:8020](http://47.114.60.34:8020)（支持在线 DNA 编解码、A/T/C/G 四色高亮、噪声注入纠错仿真与三算法基准曲线对比）
+
 **HelixCodec** 是一个面向生物计算研究与教学的开源 **DNA 分子信息存储编解码、生化约束筛选与合成/测序噪声纠错仿真平台**。项目纯 Python 透明实现了 **GF(256) Reed-Solomon 纠错码**、**DNA Fountain 喷泉码（Robust Soliton + PRNG 白化加扰 + 剥离译码 / GF(2) 高斯消元混合译码器）** 以及 **Goldman 旋转三进制无均聚物编码**，提供命令行工具（CLI）、FastAPI REST 接口与交互式暗色 Web 工作台。
 
 ---

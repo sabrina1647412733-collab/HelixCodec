@@ -272,6 +272,7 @@ def build_docx():
         ("课程名称：", "生物计算"),
         ("所在单位：", "福州大学"),
         ("开源仓库：", "https://github.com/sabrina1647412733-collab/HelixCodec"),
+        ("在线演示：", "http://47.114.60.34:8020"),
         ("完成日期：", "2026 年 12 月"),
     ]
     for k, v in cover_rows:
@@ -629,7 +630,7 @@ def build_docx():
     )
     add_body_p(
         doc,
-        "复现步骤：（1）安装依赖：pip install -r requirements.txt；（2）运行全部测试：pytest -v；（3）复现本文表 4-1 至表 4-3 基准数据：python -m helixcodec benchmark --trials 15 -o benchmarks/benchmark_results.json；（4）启动 Web 交互工作台：uvicorn helixcodec.api:app --host 127.0.0.1 --port 8020，浏览器访问 http://127.0.0.1:8020 即可实时体验。"
+        "复现步骤：（1）安装依赖：pip install -r requirements.txt；（2）运行全部测试：pytest -v；（3）复现本文表 4-1 至表 4-3 基准数据：python -m helixcodec benchmark --trials 15 -o benchmarks/benchmark_results.json；（4）启动 Web 交互工作台：uvicorn helixcodec.api:app --host 127.0.0.1 --port 8020，浏览器访问 http://127.0.0.1:8020（或直接访问已部署的在线演示平台 http://47.114.60.34:8020）即可实时体验。"
     )
 
     OUT_DOCX.parent.mkdir(parents=True, exist_ok=True)
