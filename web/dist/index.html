@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HelixCodec — DNA 分子信息存储编解码与纠错仿真平台</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span class="helix-dot" aria-hidden="true"></span>
+        <span class="brand">HELIXCODEC</span>
+        <span class="brand-sub">DNA Molecular Storage &amp; Error-Correction Workbench</span>
+      </div>
+      <nav class="segmented" role="tablist" aria-label="工作台模块">
+        <button role="tab" data-tab="encode" aria-selected="true">编解码实验室</button>
+        <button role="tab" data-tab="channel" aria-selected="false">噪声信道仿真</button>
+        <button role="tab" data-tab="benchmark" aria-selected="false">多算法基准评测</button>
+      </nav>
+      <div class="top-meta">GF(256) RS · Luby Fountain</div>
+    </header>
+
+    <main class="shell">
+      <!-- TAB 1: ENCODE / DECODE STUDIO -->
+      <section id="tab-encode" class="panel-grid">
+        <aside class="card inspector">
+          <div class="section-head">
+            <span class="eyebrow">INPUT &amp; CODEC</span>
+            <h2>载荷与编码参数</h2>
+          </div>
+
+          <label class="field">
+            <span>内置测试载荷</span>
+            <select id="preset-select"></select>
+          </label>
+
+          <label class="field">
+            <span>数字载荷内容（UTF-8 文本或上传任意文件）</span>
+            <textarea id="payload-input" rows="5" placeholder="输入需要编码为 DNA 碱基序列的数字文本…"></textarea>
+          </label>
+
+          <div class="file-row">
+            <label class="file-btn">
+              <input id="file-input" type="file" hidden />
+              上传本地文件（≤64 KiB）
+            </label>
+            <span id="payload-bytes" class="mono muted">0 B</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <label class="field">
+            <span>DNA 编码方案</span>
+            <select id="scheme-select">
+              <option value="fountain_rs">DNA Fountain + GF(256) Reed-Solomon（推荐）</option>
+              <option value="goldman_ternary">Goldman 旋转三进制（零均聚物）</option>
+              <option value="naive_2bit">2-bit 基线映射（00→A, 01→C, 10→G, 11→T）</option>
+            </select>
+          </label>
+
+          <div class="two-col">
+            <label class="field">
+              <span>分块字节 Chunk</span>
+              <input id="chunk-size" type="number" min="4" max="128" value="24" />
+            </label>
+            <label class="field">
+              <span>RS 校验字节</span>
+              <input id="rs-nsym" type="number" min="0" max="32" step="2" value="4" />
+            </label>
+          </div>
+
+          <label class="field" id="redundancy-wrap">
+            <span class="ctrl-head"><span>喷泉码冗余倍率</span><b id="redundancy-val" class="mono">1.65×</b></span>
+            <input id="redundancy" type="range" min="1.1" max="2.5" step="0.05" value="1.65" />
+          </label>
+
+          <div class="two-col">
+            <label class="field">
+              <span>GC 下限 (%)</span>
+              <input id="gc-min" type="number" min="20" max="50" value="45" />
+            </label>
+            <label class="field">
+              <span>GC 上限 (%)</span>
+              <input id="gc-max" type="number" min="50" max="80" value="55" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>最大允许均聚物长度 (nt)</span>
+            <input id="max-run" type="number" min="1" max="8" value="3" />
+          </label>
+
+          <div class="actions">
+            <button id="btn-encode" class="primary">编码为 DNA 寡核苷酸池</button>
+            <button id="btn-download-fasta" disabled>导出 FASTA</button>
+          </div>
+          <p id="encode-error" class="error-msg" role="alert"></p>
+        </aside>
+
+        <div class="stage-col">
+          <div class="kpi-strip" id="encode-kpis">
+            <div class="kpi card"><span>寡核苷酸条数</span><b class="mono" id="kpi-oligos">—</b><small id="kpi-nt">总碱基数 —</small></div>
+            <div class="kpi card"><span>净信息密度</span><b class="mono" id="kpi-density">—</b><small>bits / nt</small></div>
+            <div class="kpi card"><span>GC 含量均值</span><b class="mono" id="kpi-gc">—</b><small id="kpi-gc-pass">生化通过率 —</small></div>
+            <div class="kpi card"><span>最大均聚物</span><b class="mono" id="kpi-run">—</b><small id="kpi-sha">SHA-256 闭环 —</small></div>
+          </div>
+
+          <div class="card viz-row">
+            <div class="viz-half">
+              <div class="section-head-sm"><span>GC 含量分布直方图</span><small class="mono">45%–55% 理想合成区</small></div>
+              <div id="gc-chart" class="mini-bars"></div>
+            </div>
+            <div class="viz-half">
+              <div class="section-head-sm"><span>四碱基组分比例与香农熵</span><small class="mono" id="kpi-entropy">H = —</small></div>
+              <div id="base-bars" class="base-bars"></div>
+            </div>
+          </div>
+
+          <div class="card oligo-card">
+            <div class="section-head-sm">
+              <span>DNA 寡核苷酸池预览（A/T/C/G 四色语法高亮）</span>
+              <div class="base-legend">
+                <i class="b-A">A</i><i class="b-T">T</i><i class="b-C">C</i><i class="b-G">G</i>
+              </div>
+            </div>
+            <div id="oligo-list" class="oligo-list">
+              <div class="empty-hint">点击左侧「编码为 DNA 寡核苷酸池」生成序列</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: NOISE CHANNEL & RECOVERY SIMULATOR -->
+      <section id="tab-channel" class="panel-grid" hidden>
+        <aside class="card inspector">
+          <div class="section-head">
+            <span class="eyebrow">SYNTHESIS &amp; SEQUENCING CHANNEL</span>
+            <h2>噪声信道参数</h2>
+          </div>
+          <p class="muted small">基于当前编码生成的 DNA 寡核苷酸池，模拟化学合成、PCR 扩增丢失与高通量测序碱基替换错误，并测试纠错与喷泉译码恢复能力。</p>
+
+          <label class="field">
+            <span class="ctrl-head"><span>碱基替换率 (Substitution)</span><b id="sub-rate-val" class="mono">0.50%</b></span>
+            <input id="sub-rate" type="range" min="0" max="0.03" step="0.001" value="0.005" />
+          </label>
+
+          <label class="field">
+            <span class="ctrl-head"><span>寡核苷酸丢失率 (Dropout)</span><b id="drop-rate-val" class="mono">10%</b></span>
+            <input id="drop-rate" type="range" min="0" max="0.35" step="0.01" value="0.10" />
+          </label>
+
+          <label class="field">
+            <span class="ctrl-head"><span>插入/缺失率 (Indel)</span><b id="indel-rate-val" class="mono">0.00%</b></span>
+            <input id="indel-rate" type="range" min="0" max="0.01" step="0.0005" value="0" />
+          </label>
+
+          <label class="field">
+            <span>随机种子 (可复现)</span>
+            <input id="sim-seed" type="number" value="2026" />
+          </label>
+
+          <div class="actions">
+            <button id="btn-simulate" class="primary">注入噪声并运行纠错译码</button>
+          </div>
+          <p id="sim-error" class="error-msg" role="alert"></p>
+        </aside>
+
+        <div class="stage-col">
+          <div id="sim-banner" class="card status-banner">请先在「编解码实验室」生成 DNA 池，再点击左侧运行噪声仿真。</div>
+          <div class="kpi-strip">
+            <div class="kpi card"><span>存活寡核苷酸</span><b class="mono" id="sim-surviving">—</b><small id="sim-dropped">丢失 — 条</small></div>
+            <div class="kpi card"><span>注入碱基突变</span><b class="mono" id="sim-subs">—</b><small id="sim-mutated">受影响链 — 条</small></div>
+            <div class="kpi card"><span>RS 纠正字节数</span><b class="mono" id="sim-rs">—</b><small>GF(256) 内码纠错</small></div>
+            <div class="kpi card"><span>恢复数据块</span><b class="mono" id="sim-chunks">—</b><small id="sim-sha">SHA-256 校验 —</small></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head-sm"><span>恢复后的原始数字载荷</span><small class="mono">比特级完整性核验</small></div>
+            <pre id="sim-recovered" class="recovered-box">等待仿真结果…</pre>
+          </div>
+
+          <div class="card">
+            <div class="section-head-sm"><span>突变寡核苷酸样本追踪（红色标出替换位点）</span><small class="mono">最多展示前 12 条受影响链</small></div>
+            <div id="sim-diffs" class="oligo-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BENCHMARK ARENA -->
+      <section id="tab-benchmark" class="bench-layout" hidden>
+        <div class="card bench-header">
+          <div>
+            <span class="eyebrow">REPRODUCIBLE MONTE CARLO BENCHMARK</span>
+            <h2>三算法综合基准评测（1,024 B 载荷）</h2>
+            <p class="muted small">在同一固定种子载荷与噪声网格下，横向对比 2-bit 基线、Goldman 无均聚物三进制与 DNA Fountain + RS(255) 的净存储密度、生化约束通过率及抗噪声恢复曲线。</p>
+          </div>
+          <div class="bench-controls">
+            <label class="inline-field"><span>每点重复次数</span><input id="bm-trials" type="number" min="4" max="25" value="12" /></label>
+            <button id="btn-benchmark" class="primary">运行完整基准评测</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head-sm"><span>表 1 · 编码密度与生化合成约束合规性对比</span><small class="mono" id="bm-meta">未运行</small></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>编码方案</th>
+                  <th>RS 校验</th>
+                  <th>冗余度</th>
+                  <th>净密度 (bits/nt)</th>
+                  <th>GC 均值</th>
+                  <th>GC 通过率</th>
+                  <th>最大均聚物</th>
+                  <th>综合通过率</th>
+                  <th>香农熵</th>
+                </tr>
+              </thead>
+              <tbody id="bm-table-body">
+                <tr><td colspan="9" class="muted">点击右上角「运行完整基准评测」生成实时实验数据</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bench-charts">
+          <div class="card">
+            <div class="section-head-sm"><span>图 1 · 碱基替换率 vs 文件精确恢复率</span><small class="mono">Substitution Rate (0%–2%)</small></div>
+            <div id="chart-sub" class="svg-host"></div>
+          </div>
+          <div class="card">
+            <div class="section-head-sm"><span>图 2 · 寡核苷酸丢失率 vs 文件精确恢复率</span><small class="mono">Oligo Dropout Rate (0%–25%)</small></div>
+            <div id="chart-drop" class="svg-host"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
