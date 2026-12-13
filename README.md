@@ -2,14 +2,36 @@
 
 # HelixCodec
 
-**把文件存进 DNA：编解码与纠错仿真平台**
+**DNA 分子信息存储编解码与纠错仿真平台**
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-30d158?style=flat-square)
 
-Reed-Solomon + DNA Fountain + Goldman 三算法，在线可玩。
+> 把文件存进 DNA：三算法编解码，噪声注入纠错仿真，在线可玩。
+
+[🌐 在线演示](http://47.114.60.34:8020)
 
 </div>
+
+---
+
+## ✨ 特色
+
+- 🧬 **三算法编解码**：Reed-Solomon 纠错码、DNA Fountain 喷泉码、Goldman 旋转三进制
+- 🧪 **生化约束筛选**：GC 45%–55%、均聚物 ≤3、内切酶避让
+- 📡 **噪声信道仿真**：合成/测序替换与插入删除错误注入
+- 🖥️ **交互工作台**：A/T/C/G 四色高亮、三算法基准曲线对比
+- ⌨️ **CLI + REST API**：命令行与 FastAPI 接口双通道
+
+## 🛠 技术栈
+
+| 层 | 技术 |
+|---|---|
+| 语言 | Python 3.10+ |
+| 后端 | FastAPI |
+| 算法 | GF(256) Reed-Solomon / Fountain / Goldman |
+| 前端 | Web Workbench |
 
 ---
 
