@@ -4,11 +4,9 @@
 
 **DNA 分子信息存储编解码与纠错仿真平台**
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square)
-![三算法](https://img.shields.io/badge/三算法-RS·Fountain·Goldman-purple?style=flat-square) ![纠错仿真](https://img.shields.io/badge/纠错仿真-噪声注入-orange?style=flat-square) ![在线可玩](https://img.shields.io/badge/在线可玩-Workbench-brightgreen?style=flat-square)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-30d158?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-30d158?style=flat-square)
 <br>
+![三算法](https://img.shields.io/badge/三算法-RS·Fountain·Goldman-purple?style=flat-square) ![纠错仿真](https://img.shields.io/badge/纠错仿真-噪声注入-orange?style=flat-square) ![在线可玩](https://img.shields.io/badge/在线可玩-Workbench-brightgreen?style=flat-square)
 
 > 把文件存进 DNA：三算法编解码，噪声注入纠错仿真，在线可玩。
 
