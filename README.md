@@ -8,6 +8,7 @@
 ![三算法](https://img.shields.io/badge/三算法-RS·Fountain·Goldman-purple?style=flat-square) ![纠错仿真](https://img.shields.io/badge/纠错仿真-噪声注入-orange?style=flat-square) ![在线可玩](https://img.shields.io/badge/在线可玩-Workbench-brightgreen?style=flat-square)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-30d158?style=flat-square)
+<br>
 
 > 把文件存进 DNA：三算法编解码，噪声注入纠错仿真，在线可玩。
 
@@ -24,6 +25,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-30d158.svg)](LICENSE)
+<br>
 
 > **在线交互演示（Web Workbench）**：[http://47.114.60.34:8020](http://47.114.60.34:8020)（支持在线 DNA 编解码、A/T/C/G 四色高亮、噪声注入纠错仿真与三算法基准曲线对比）
 
