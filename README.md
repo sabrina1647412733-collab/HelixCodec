@@ -1,3 +1,18 @@
+<div align="center">
+
+# HelixCodec
+
+**把文件存进 DNA：编解码与纠错仿真平台**
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+
+Reed-Solomon + DNA Fountain + Goldman 三算法，在线可玩。
+
+</div>
+
+---
+
 # HelixCodec — DNA 分子信息存储编解码与纠错仿真平台
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
