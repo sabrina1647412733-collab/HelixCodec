@@ -17,23 +17,6 @@
 
 ---
 
-## ✨ 特色
-
-- 🧬 **三算法编解码**：Reed-Solomon 纠错码、DNA Fountain 喷泉码、Goldman 旋转三进制
-- 🧪 **生化约束筛选**：GC 45%–55%、均聚物 ≤3、内切酶避让
-- 📡 **噪声信道仿真**：合成/测序替换与插入删除错误注入
-- 🖥️ **交互工作台**：A/T/C/G 四色高亮、三算法基准曲线对比
-- ⌨️ **CLI + REST API**：命令行与 FastAPI 接口双通道
-
-## 🛠 技术栈
-
-| 层 | 技术 |
-|---|---|
-| 语言 | Python 3.10+ |
-| 后端 | FastAPI |
-| 算法 | GF(256) Reed-Solomon / Fountain / Goldman |
-| 前端 | Web Workbench |
-
 ---
 
 # HelixCodec — DNA 分子信息存储编解码与纠错仿真平台
